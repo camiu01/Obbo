@@ -1,0 +1,7 @@
+build/
+obbo_test
+*.exe
+*.bin
+*.elf
+*.map
+desktop.ini

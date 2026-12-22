@@ -1,0 +1,30 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Native test
+        run: g++ -std=c++17 -Wall -Wextra -Werror tests/obbo_test.cpp -o obbo_test && ./obbo_test
+      - uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2.1.0
+        with:
+          version: "1.2.0"
+      - name: Install pinned ESP32 core
+        run: arduino-cli core update-index --additional-urls "$URL" && arduino-cli core install esp32:esp32@3.3.12 --additional-urls "$URL"
+        env:
+          URL: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+      - name: Compile the examples
+        run: |
+          set -e
+          for example in examples/*/; do
+            arduino-cli compile --warnings all --fqbn "esp32:esp32:esp32c3:CDCOnBoot=cdc" --library . "$example"
+          done
