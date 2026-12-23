@@ -15,9 +15,8 @@
 [OTA bot](https://github.com/camiu01/OTA-Bot-Mochi). You write the function that reads
 your sensor; Obbo handles the radio, channel search, pairing and encryption.
 
-> **Status: early.** OTA bot has no SENSORS page or pairing screen yet, so a node cannot
-> pair today. Until then it prints its readings over USB, which is enough to build and
-> check a sensor.
+> **Requires OTA bot 1.15.0 or later**, which adds the SENSORS page. Without an OTA bot, a
+> node prints its readings over USB, which is enough to build and check a sensor.
 
 ## What it does
 
@@ -126,12 +125,11 @@ Engine speed, road speed and percentages use `LinkKind::Generic`, so they have n
 
 ### Pairing
 
-This is how pairing will work once OTA bot supports it:
-
-1. Open the pairing window on OTA bot.
+1. On OTA bot, open **DRIVE TOOLS → SENSORS** and tap **ADD SENSOR**. The pairing window
+   stays open for 30 seconds.
 2. Hold BOOT on the node for 1.5 seconds. Press it only after the board has started:
    holding BOOT during reset enters upload mode.
-3. Check the name on OTA bot and accept it.
+3. Check the name and the last two address bytes on OTA bot, then tap **PAIR**.
 
 The node saves that OTA bot and finds it again after a restart. To move the node to
 another OTA bot, pair it again; if nobody answers within 30 seconds, the old pairing stays.
@@ -144,7 +142,7 @@ then stored unencrypted in the node's flash: anyone holding the board can read i
 | Message or symptom | What to do |
 | :--- | :--- |
 | `Obbo: start failed` | Check the name length and that nothing else in the sketch controls Wi-Fi. |
-| `not paired` | Expected for now; see the status above. |
+| `not paired` | Follow [Pairing](#pairing). |
 | `searching` | OTA bot is out of range, off, or its page is closed. The node tries all 13 channels in under three seconds. |
 | `--` instead of a value | Your function returned `NAN`. Check the wiring and the read. |
 | Nothing on the serial monitor | Enable **USB CDC On Boot** (in PlatformIO, the two `build_flags` above) and upload again. |
@@ -192,13 +190,14 @@ wrong channels. The packet format is described in the
 
 ## Limitations
 
-- Up to eight readings per node and four sensor nodes per OTA bot.
+- Up to eight readings per node and six nodes per OTA bot.
 - Names have 1 to 12 plain ASCII characters.
 - The shortest interval is 100 ms; the default is one second.
 - `loop()` must keep running. Avoid long `delay()` calls and slow sensor reads, or the
   node reacts late to the button and to channel changes.
-- Pairing, encrypted sending and the saved pairing have never run against a real OTA bot.
-  Open work is in [TODO](TODO.md).
+- Pairing, encrypted readings and reconnection after a restart were checked with one
+  ESP32-C3 and the AMOLED OTA bot. Several nodes at once, a router channel change and the
+  LCD board were not. Open work is in [TODO](TODO.md).
 
 ### Wiring safety
 
