@@ -37,6 +37,28 @@ public:
 	}
 };
 
+/** @brief Pairing button: one press counts once, even if it is held until the pairing ends. */
+class HoldButton {
+	bool pressed = false, used = false;
+	uint32_t since = 0;
+
+public:
+	static constexpr uint32_t HOLD_MS = 1500, BOUNCE_MS = 50;
+	enum class Event : uint8_t { None, Held, TooShort };
+	/** @brief Follow the button. @param down Pressed now. @param now Time. @return Held once per press, or TooShort on an early release. */
+	Event update(bool down, uint32_t now) {
+		const uint32_t length = now - since;
+		if (down != pressed) {
+			pressed = down;
+			if (down) { since = now; used = false; return Event::None; }
+			return !used && length >= BOUNCE_MS && length < HOLD_MS ? Event::TooShort : Event::None;
+		}
+		if (!down || used || length < HOLD_MS) { return Event::None; }
+		used = true;
+		return Event::Held;
+	}
+};
+
 /** @brief Finds the channel of OTA bot, trusting the channel written in its packets and not the one it was heard on. */
 class ChannelSearch {
 	uint8_t current = 1;

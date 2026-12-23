@@ -134,7 +134,7 @@ Engine speed, road speed and percentages use `LinkKind::Generic`, so they have n
 
 1. On OTA bot, open **DRIVE TOOLS → SENSORS** and tap **ADD SENSOR**. The pairing window
    stays open for 30 seconds.
-2. Hold BOOT on the node for 1.5 seconds. Press it only after the board has started:
+2. Hold BOOT on the node for 2 seconds. Press it only after the board has started:
    holding BOOT during reset enters upload mode.
 3. Check the name and the last two address bytes on OTA bot, then tap **PAIR**.
 
@@ -150,6 +150,8 @@ then stored unencrypted in the node's flash: anyone holding the board can read i
 | :--- | :--- |
 | `Obbo: start failed` | Check the name length and that nothing else in the sketch controls Wi-Fi. |
 | `not paired` | Follow [Pairing](#pairing). |
+| `button released too early` | Hold BOOT for 2 seconds. |
+| `sent`, but OTA bot shows NO DATA | OTA bot no longer knows this node. [Pair](#pairing) it again. |
 | `searching` | OTA bot is out of range, off, or its page is closed. The node tries all 13 channels in under three seconds. |
 | `--` instead of a value | Your function returned `NAN`. Check the wiring and the read. |
 | Nothing on the serial monitor | Enable **USB CDC On Boot** (in PlatformIO, the two `build_flags` above) and upload again. |

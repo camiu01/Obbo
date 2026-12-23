@@ -41,7 +41,19 @@ static void search_checks() {
 	assert(s.heard(UINT32_MAX - 100, 3) && !s.poll(100) && s.found());	// Clock wrap.
 }
 
+static void button_checks() {
+	using Event = HoldButton::Event;
+	HoldButton b;
+	assert(b.update(false, 5000) == Event::None);
+	assert(b.update(true, 6000) == Event::None && b.update(true, 7499) == Event::None && b.update(true, 7500) == Event::Held);
+	for (uint32_t t = 7510; t < 16000; t += 10) { assert(b.update(true, t) == Event::None); }	// Still held: no second pairing.
+	assert(b.update(false, 16000) == Event::None);
+	assert(b.update(true, 17000) == Event::None && b.update(false, 17200) == Event::TooShort);
+	assert(b.update(true, 18000) == Event::None && b.update(false, 18010) == Event::None);	// Contact bounce.
+	assert(b.update(true, UINT32_MAX - 100) == Event::None && b.update(true, 1398) == Event::None && b.update(true, 1399) == Event::Held);	// Clock wrap.
+}
+
 int main() {
-	reading_checks(); search_checks();
+	reading_checks(); search_checks(); button_checks();
 	std::cout << "obbo: ok\n";
 }

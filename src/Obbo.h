@@ -31,10 +31,11 @@ private:
 	uint8_t pin;
 	SensorList list;
 	ChannelSearch search;
+	HoldButton hold;
 	LinkPair identity;	/**< Name and key; the key is never printed. */
 	uint8_t owner[6] = {};
-	bool saved = false, pairing = false, verbose = false, started = false, pressed = false;
-	uint32_t interval = 1000, sent_at = 0, pair_at = 0, offered_at = 0, pressed_at = 0, sequence = 0;
+	bool saved = false, pairing = false, verbose = false, started = false;
+	uint32_t interval = 1000, sent_at = 0, pair_at = 0, offered_at = 0, sequence = 0;
 	uint16_t session = 0;
 
 	void load();

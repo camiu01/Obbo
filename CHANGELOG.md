@@ -6,9 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-23
+
 ### Added
 
 - `SensorTest` example: made-up values for the SENSORS page and a wiring check over USB.
+- USB message when BOOT is released too early to pair.
+
+### Fixed
+
+- Holding BOOT until the pairing ended started a second pairing, and the node sent nothing
+  for 30 seconds.
 
 ## [0.1.0] - 2026-12-23
 
@@ -21,5 +29,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `EclipseObd1`, `HondaObd1` and `Obd2Can` examples, with simulated values by default.
 - `Gauges52mm` example and a wiring guide for sensors, 52 mm gauges and car ECUs.
 
-[Unreleased]: https://github.com/camiu01/Obbo/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/camiu01/Obbo/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/camiu01/Obbo/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/camiu01/Obbo/releases/tag/v0.1.0

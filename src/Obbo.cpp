@@ -12,7 +12,7 @@
 
 namespace {
 constexpr uint8_t EVERYONE[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
-constexpr uint32_t PAIR_MS = 30000, HOLD_MS = 1500, OFFER_MS = 60;
+constexpr uint32_t PAIR_MS = 30000, OFFER_MS = 60;
 constexpr char SPACE[] = "obbo", RECORD[] = "owner";
 struct Frame { uint8_t mac[6], size, bytes[LINK_MAX_BYTES]; };
 QueueHandle_t inbox = nullptr;
@@ -104,10 +104,10 @@ void Obbo::receive(uint32_t now) {
 
 /** @brief Open pairing after a long press. */
 void Obbo::button(uint32_t now) {
-	const bool down = digitalRead(pin) == LOW;
-	if (down && !pressed) { pressed_at = now; }
-	pressed = down;
-	if (down && !pairing && uint32_t(now - pressed_at) >= HOLD_MS) { pair(); }
+	const HoldButton::Event event = hold.update(digitalRead(pin) == LOW, now);
+	if (pairing) { return; }
+	if (event == HoldButton::Event::Held) { pair(); }
+	if (event == HoldButton::Event::TooShort && verbose) { Serial.println("button released too early: hold it for 2 seconds"); }
 }
 
 /** @brief Broadcast the identity while pairing; after 30 seconds go back to the previous owner. */
