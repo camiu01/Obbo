@@ -10,6 +10,7 @@ follow the documentation linked here; **none has been tested on a car**.
 1. **A C3 pin accepts 3.3 V at most.** Car and 5 V signals need a divider or a converter.
 2. **Connect the grounds together**: C3, sensor and gauge.
 3. **Measure before connecting.** Check the voltage at the divider output with a multimeter.
+   `examples/SensorTest` then shows what the C3 reads on each pin.
 4. **Connect with the power off**, and test with the car parked.
 5. Do not connect to airbag, ABS or ignition coil wires. Never rely on Obbo for safety.
 

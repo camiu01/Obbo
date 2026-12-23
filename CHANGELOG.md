@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `SensorTest` example: made-up values for the SENSORS page and a wiring check over USB.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

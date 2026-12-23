@@ -95,6 +95,9 @@ Sensors that use a library work the same way: start the sensor in `setup()` and 
 its value from the function. `examples/Distance` shows an HC-SR04 and a battery voltage;
 `examples/Gauges52mm` reads oil pressure senders and gauges with a 0–5 V output.
 
+`examples/SensorTest` sends one made-up value per kind, to try the SENSORS page. Every five
+seconds it also prints the real voltages on the analog pins and the I2C devices it finds.
+
 The [wiring guide](docs/WIRING.md) has the circuits for common sensors, 52 mm gauges and
 car ECUs.
 
