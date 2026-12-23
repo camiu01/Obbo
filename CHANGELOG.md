@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `Basic` and `Distance` examples.
 - PlatformIO support through `library.json`.
 - `EclipseObd1`, `HondaObd1` and `Obd2Can` examples, with simulated values by default.
+- `Gauges52mm` example and a wiring guide for sensors, 52 mm gauges and car ECUs.
 
 [Unreleased]: https://github.com/camiu01/Obbo/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/camiu01/Obbo/releases/tag/v0.1.0

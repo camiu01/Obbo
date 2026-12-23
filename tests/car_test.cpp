@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 #include "../examples/EclipseObd1/dsm_ecu.h"
+#include "../examples/Gauges52mm/sender.h"
 #include "../examples/HondaObd1/honda_ecu.h"
 #include "../examples/Obd2Can/obd2.h"
 #include <assert.h>
@@ -51,7 +52,14 @@ static void obd2_checks() {
 	obd2::simulated(obd2::SPEED, 0, d); assert(near(obd2::value(obd2::SPEED, d, 8), 50));
 }
 
+static void gauge_checks() {
+	const Sender oil = {0.5f, 0, 4.5f, 10, 0.25f, 4.75f}, falling = {0, 100, 5, 0, 0, 5}, wrong = {1, 0, 1, 5, 0, 5};
+	assert(near(oil.value(0.5f), 0) && near(oil.value(2.5f), 5) && near(oil.value(4.5f), 10));
+	assert(isnan(oil.value(0)) && isnan(oil.value(5)) && isnan(oil.value(NAN)) && isnan(wrong.value(1)));
+	assert(near(falling.value(1), 80));
+}
+
 int main() {
-	eclipse_checks(); honda_checks(); obd2_checks();
+	eclipse_checks(); honda_checks(); obd2_checks(); gauge_checks();
 	std::cout << "cars: ok\n";
 }

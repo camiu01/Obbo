@@ -92,7 +92,11 @@ void loop() { node.poll(); }
 ```
 
 Sensors that use a library work the same way: start the sensor in `setup()` and return
-its value from the function. `examples/Distance` shows an HC-SR04 and a battery voltage.
+its value from the function. `examples/Distance` shows an HC-SR04 and a battery voltage;
+`examples/Gauges52mm` reads oil pressure senders and gauges with a 0–5 V output.
+
+The [wiring guide](docs/WIRING.md) has the circuits for common sensors, 52 mm gauges and
+car ECUs.
 
 ### Reading a car
 
@@ -111,7 +115,7 @@ them on a bare C3; set `SIMULATE` to `false` once the wiring is ready.
 answers, and `Obd2Can` does not cover older OBD-II cars that use K-line or J1850, or cars
 with 29-bit addresses.
 
-Each sketch lists its wiring at the top. Before connecting:
+The circuits are in the [wiring guide](docs/WIRING.md#car-ecus). Before connecting:
 
 1. With the ignition off, find ground with a multimeter. With it on, find the 12 V pins
    and measure the data line.
