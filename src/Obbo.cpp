@@ -51,6 +51,10 @@ bool Obbo::trust() {
 
 bool Obbo::begin(uint32_t interval_ms) {
 	interval = interval_ms < 100 ? 100 : interval_ms;
+#if ARDUINO_USB_CDC_ON_BOOT
+	// With a computer attached but no serial monitor open, each print could wait two seconds and stop the radio.
+	Serial.setTxTimeoutMs(0);
+#endif
 	identity.role = LinkRole::Sensor;
 	if (!label || strlen(label) > LINK_NAME_BYTES) { return false; }
 	strncpy(identity.name, label, LINK_NAME_BYTES);
