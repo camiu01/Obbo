@@ -13,8 +13,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Native test
-        run: g++ -std=c++17 -Wall -Wextra -Werror tests/obbo_test.cpp -o obbo_test && ./obbo_test
+      - name: Native tests
+        run: |
+          set -e
+          for test in obbo_test car_test; do
+            g++ -std=c++17 -Wall -Wextra -Werror "tests/$test.cpp" -o "$test"
+            "./$test"
+          done
       - uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2.1.0
         with:
           version: "1.2.0"
@@ -27,4 +32,22 @@ jobs:
           set -e
           for example in examples/*/; do
             arduino-cli compile --warnings all --fqbn "esp32:esp32:esp32c3:CDCOnBoot=cdc" --library . "$example"
+          done
+
+  platformio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install PlatformIO
+        run: pipx install platformio==6.1.19
+      - name: Check that both manifests have the same version
+        run: test "$(jq -r .version library.json)" = "$(sed -n 's/^version=//p' library.properties | tr -d '\r')"
+      - name: Compile the examples
+        run: |
+          set -e
+          for example in examples/*/; do
+            pio ci "$example" --lib . --board esp32-c3-devkitm-1 \
+              --project-option "platform=espressif32@8.0.0" \
+              --project-option "build_flags=-DARDUINO_USB_MODE=1 -DARDUINO_USB_CDC_ON_BOOT=1"
           done

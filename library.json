@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/schema/library.json",
+  "name": "Obbo",
+  "version": "0.1.0",
+  "description": "Turn an ESP32-C3 into a wireless sensor for OTA bot: up to eight readings over ESP-NOW, with channel search, pairing and encryption.",
+  "keywords": ["esp-now", "sensor", "wireless", "esp32-c3", "ota-bot"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/camiu01/Obbo.git"
+  },
+  "authors": [
+    {
+      "name": "camiu01",
+      "url": "https://github.com/camiu01",
+      "maintainer": true
+    }
+  ],
+  "license": "GPL-3.0-or-later",
+  "frameworks": "arduino",
+  "platforms": "espressif32",
+  "headers": "Obbo.h",
+  "export": {
+    "exclude": [".github", "tests"]
+  }
+}
